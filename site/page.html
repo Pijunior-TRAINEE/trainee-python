@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081957">
+  <meta name="description" content="Atividade de formação em Python da Pi Júnior, empresa júnior da UFMG. Explore solicitações fictícias de projetos e pratique coleta e validação de dados.">
+  <title>Solicitações de projetos | Pi Júnior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --navy: #081957; --blue: #087fb1; --cyan: #59d2f3; --ink: #172747; --muted: #617086; --line: #e1e7ef; --paper: #f4f7fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.5 'Instrument Sans', sans-serif; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #1598c6; outline-offset: 5px; }
+    .shell { width: min(1160px, calc(100% - 64px)); margin: auto; }
+    .header { background: #fff; border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .brand-symbol { color: var(--navy); font: italic 58px/.9 Georgia, serif; padding-bottom: 7px; }
+    .brand-name { font-size: 23px; font-weight: 700; letter-spacing: -1px; line-height: 1.2; }
+    .brand-name small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 600; }
+    .nav-current { color: var(--blue); display: flex; align-items: center; gap: 8px; }
+    .nav-current::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+    .nav a { text-decoration: none; }
+    .nav a:hover, .footer a:hover { color: var(--blue); }
+    main { padding-top: 36px; }
+    .hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 54px; padding: 36px 44px; border-radius: 18px; color: #fff; background: var(--navy); }
+    .hero::after { content: ''; position: absolute; width: 340px; height: 340px; top: -200px; right: -90px; border: 1px solid #84d9ec30; border-radius: 50%; box-shadow: 0 0 0 35px #84d9ec09, 0 0 0 70px #84d9ec07; pointer-events: none; }
+    .eyebrow { margin: 0 0 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2.4px; color: var(--cyan); }
+    h1 { margin: 0; font-size: clamp(38px, 4.8vw, 62px); line-height: 1.06; font-weight: 500; letter-spacing: -2.8px; }
+    h1 span { color: var(--cyan); }
+    .hero-description { max-width: 410px; margin: 23px 0 0; font-size: 15px; line-height: 1.7; color: #cad4ed; }
+    .api-card { position: relative; z-index: 1; overflow: hidden; border: 1px solid #42517e; border-radius: 12px; background: #06123f; box-shadow: 0 16px 34px #030b2526; }
+    .api-top { display: flex; align-items: center; gap: 12px; padding: 13px 20px; border-bottom: 1px solid #303e68; font-size: 12px; }
+    .method { font: 500 10px 'IBM Plex Mono', monospace; letter-spacing: .6px; color: #81e4c3; }
+    .api-path { font: 12px 'IBM Plex Mono', monospace; color: #e7edfc; }
+    .api-dot { width: 6px; height: 6px; margin-left: auto; background: var(--cyan); border-radius: 50%; }
+    .api-preview { margin: 0; padding: 18px 22px; color: #c6d4f1; font: 12px/1.8 'IBM Plex Mono', monospace; white-space: pre-wrap; }
+    .code-key { color: #91c9fa; }
+    .code-value { color: #82dbc6; }
+    .api-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 20px; border-top: 1px solid #303e68; }
+    .api-bottom a { color: #fff; text-decoration: none; font-size: 12px; font-weight: 500; }
+    .copy-button { padding: 5px 8px; border: 1px solid #4a5984; border-radius: 5px; color: #d3def4; background: transparent; font-size: 11px; }
+    .copy-button:hover { border-color: var(--cyan); color: #fff; }
+    .dataset { margin-top: 34px; }
+    .dataset-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    h2 { margin: 0 0 6px; font-size: 24px; font-weight: 600; letter-spacing: -.7px; }
+    .dataset-description { margin: 0; font-size: 13px; color: var(--muted); }
+    .record-count { flex-shrink: 0; margin: 0 0 2px; font: 11px 'IBM Plex Mono', monospace; color: var(--muted); }
+    .table-wrap { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th { padding: 15px 23px; background: #f9fbfe; color: var(--muted); font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600; }
+    td { padding: 24px 23px; border-top: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+    th:first-child { width: 49%; }
+    .request-title { display: block; font-size: 14px; font-weight: 600; }
+    .request-id { display: block; margin-top: 5px; color: var(--muted); font: 11px 'IBM Plex Mono', monospace; }
+    .area { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .area::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--area-color, #78849b); }
+    .status { display: inline-block; white-space: nowrap; padding: 4px 9px; border-radius: 5px; font-size: 10px; font-weight: 600; color: #35765e; background: #edf7f2; }
+    .status-analysis { color: #366b97; background: #edf4fc; }
+    .status-done { color: #667287; background: #f0f2f6; }
+    .hours { font: 12px 'IBM Plex Mono', monospace; white-space: nowrap; }
+    .dataset-note { display: flex; gap: 9px; margin: 17px 0 0; font-size: 11px; line-height: 1.7; color: var(--muted); }
+    .note-symbol { font-family: Georgia, serif; font-style: italic; font-size: 14px; }
+    .state { padding: 38px 24px; color: var(--muted); }
+    .retry { margin-left: 16px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--blue); }
+    .footer { margin-top: 48px; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0 30px; font-size: 11px; color: var(--muted); }
+    .footer strong { color: var(--navy); font-weight: 600; }
+    .footer a { text-decoration: none; }
+    @media (max-width: 900px) { .hero { gap: 30px; padding: 40px 32px; } h1 { font-size: 48px; } td, th { padding-left: 17px; padding-right: 17px; } }
+    @media (max-width: 680px) {
+      .shell { width: calc(100% - 36px); }
+      .header-inner { min-height: 80px; }
+      .brand-symbol { font-size: 48px; }
+      .brand-name { font-size: 20px; }
+      .brand-name small { font-size: 8px; letter-spacing: 1.5px; }
+      .nav { gap: 12px; font-size: 11px; }
+      .nav-current { display: none; }
+      main { padding-top: 22px; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 32px 25px; border-radius: 12px; }
+      .eyebrow { font-size: 9px; margin-bottom: 18px; }
+      h1 { font-size: 43px; letter-spacing: -2px; }
+      .hero-description { font-size: 13px; margin-top: 18px; }
+      .api-preview { padding: 18px; }
+      .api-top, .api-bottom { padding-left: 16px; padding-right: 16px; }
+      .dataset { margin-top: 32px; }
+      .dataset-head { align-items: start; }
+      h2 { font-size: 21px; }
+      .dataset-description { font-size: 12px; max-width: 235px; }
+      .record-count { margin-top: 8px; font-size: 9px; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      table, tbody { display: block; }
+      tr { display: grid; grid-template-columns: 1fr 1fr 1.2fr; padding: 20px; gap: 16px 12px; border-top: 1px solid var(--line); }
+      tbody tr:first-child { border-top: 0; }
+      td { display: block; padding: 0; border: 0; }
+      td:first-child { grid-column: 1 / -1; }
+      td::before { content: attr(data-label); display: block; margin-bottom: 6px; color: var(--muted); font-size: 9px; letter-spacing: .8px; text-transform: uppercase; }
+      td:first-child::before { display: none; }
+      .request-title { font-size: 14px; }
+      .footer { margin-top: 32px; }
+      .footer-inner { align-items: start; flex-direction: column; gap: 8px; padding: 20px 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) { a, button { transition: color .15s, border-color .15s; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="https://www.pijunior.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Pi Júnior — site institucional">
+        <span class="brand-symbol" aria-hidden="true">π</span>
+        <span class="brand-name">Pi Júnior<small>Ciência de dados · UFMG</small></span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <span class="nav-current">Formação em Python</span>
+        <a href="/api/solicitacoes" target="_blank" rel="noopener noreferrer">Explorar API ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Desafio de implementação</p>
+        <h1 id="page-title">Solicitações<br>de <span>projetos.</span></h1>
+        <p class="hero-description">Da coleta à validação, todo projeto começa com dados. Explore esta base e construa sua solução em Python.</p>
+      </div>
+      <div class="api-card" aria-label="Acesso à API do exercício">
+        <div class="api-top"><span class="method">GET</span><span class="api-path">/api/solicitacoes</span><span class="api-dot" aria-hidden="true"></span></div>
+        <pre class="api-preview" aria-label="Exemplo da estrutura dos dados">{
+  <span class="code-key">"solicitacoes"</span>: [
+    { <span class="code-key">"id"</span>: 1, <span class="code-key">"area"</span>: <span class="code-value">"dados"</span> },
+    …
+  ]
+}</pre>
+        <div class="api-bottom">
+          <a href="/api/solicitacoes" target="_blank" rel="noopener noreferrer">Abrir dados completos ↗</a>
+          <button class="copy-button" id="copy-url" type="button">Copiar URL</button>
+        </div>
+      </div>
+    </section>
+    <section class="dataset" aria-labelledby="dataset-title">
+      <div class="dataset-head">
+        <div><h2 id="dataset-title">Base de solicitações</h2><p class="dataset-description">Projetos de dados, desenvolvimento e automação.</p></div>
+        <p class="record-count" id="record-count" aria-live="polite"></p>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="Solicitações fictícias de projetos">
+          <thead><tr><th scope="col">Solicitação</th><th scope="col">Área</th><th scope="col">Estimativa</th><th scope="col">Status</th></tr></thead>
+          <tbody id="lista"><tr><td class="state" colspan="4">Carregando solicitações…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="dataset-note"><span class="note-symbol" aria-hidden="true">i</span><span>Dados fictícios para aprendizagem. A base contém inconsistências intencionais que fazem parte do desafio de validação.</span></p>
+      <p id="copy-status" role="status" class="dataset-note"></p>
+    </section>
+  </main>
+  <footer class="footer shell">
+    <div class="footer-inner"><span><strong>Pi Júnior</strong> · UFMG</span><a href="https://www.pijunior.com.br/" target="_blank" rel="noopener noreferrer">Conheça a Pi Júnior ↗</a></div>
+  </footer>
+  <script>
+    const areas = { dados: 'Dados', web: 'Web', automacao: 'Automação', design: 'Design' };
+    const cores = { dados: '#238cac', web: '#6159bd', automacao: '#348972', design: '#a47d43' };
+    const statuses = { aberta: 'Aberta', em_analise: 'Em análise', concluida: 'Concluída' };
+
+    async function carregarSolicitacoes() {
+      try {
+        const resposta = await fetch('/api/solicitacoes');
+        if (resposta.ok) return await resposta.json();
+      } catch (erro) {
+        // O arquivo JSON permite abrir a cópia local com um servidor estático.
+      }
+      const resposta = await fetch('./solicitacoes.json');
+      if (!resposta.ok) throw new Error('Fonte de dados indisponível');
+      return resposta.json();
+    }
+
+    function celula(valor, rotulo, classe) {
+      const td = document.createElement('td');
+      td.dataset.label = rotulo;
+      const conteudo = document.createElement('span');
+      conteudo.textContent = valor;
+      if (classe) conteudo.className = classe;
+      td.append(conteudo);
+      return td;
+    }
+
+    async function mostrarSolicitacoes() {
+      const lista = document.querySelector('#lista');
+      try {
+        const dados = await carregarSolicitacoes();
+        if (!Array.isArray(dados.solicitacoes)) throw new Error('Formato de dados inesperado');
+        lista.replaceChildren();
+        for (const item of dados.solicitacoes) {
+          const linha = document.createElement('tr');
+          const titulo = celula(item.titulo.trim() || 'Título não informado', 'Solicitação', 'request-title');
+          const id = document.createElement('span');
+          id.className = 'request-id';
+          id.textContent = 'ID ' + String(item.id).padStart(2, '0');
+          titulo.append(id);
+          const area = celula(areas[item.area] || item.area, 'Área', 'area');
+          area.style.setProperty('--area-color', cores[item.area] || '#78849b');
+          const horas = celula(String(item.horas_estimadas) + ' h', 'Estimativa', 'hours');
+          let classe = 'status';
+          if (item.status === 'em_analise') classe += ' status-analysis';
+          if (item.status === 'concluida') classe += ' status-done';
+          const status = celula(statuses[item.status] || item.status, 'Status', classe);
+          linha.append(titulo, area, horas, status);
+          lista.append(linha);
+        }
+        document.querySelector('#record-count').textContent = dados.solicitacoes.length + ' registros';
+      } catch (erro) {
+        lista.replaceChildren();
+        const linha = document.createElement('tr');
+        const mensagem = document.createElement('td');
+        mensagem.colSpan = 4;
+        mensagem.className = 'state';
+        mensagem.textContent = 'Não foi possível carregar os dados.';
+        const tentar = document.createElement('button');
+        tentar.type = 'button';
+        tentar.className = 'retry';
+        tentar.textContent = 'Tentar novamente';
+        tentar.addEventListener('click', mostrarSolicitacoes);
+        mensagem.append(tentar);
+        linha.append(mensagem);
+        lista.append(linha);
+      }
+    }
+
+    document.querySelector('#copy-url').addEventListener('click', async () => {
+      const status = document.querySelector('#copy-status');
+      const url = new URL('/api/solicitacoes', location.href).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'URL da API copiada.';
+      } catch (erro) {
+        status.textContent = 'Copie a URL da API: ' + url;
+      }
+    });
+    mostrarSolicitacoes();
+  </script>
+</body>
+</html>

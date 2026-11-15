@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pi-junior-solicitacoes",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-11-15",
+  "workers_dev": true,
+  "build": {
+    "command": "node scripts/build.mjs"
+  },
+  "account_id": "51ee8062751c014c3ed642fc27b2501a"
+}
