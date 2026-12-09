@@ -63,7 +63,7 @@ Em projetos de **dashboards**, **web scraping** e **agentes de IA**, dados chega
 
 ### Preparação do ambiente
 
-Siga os comandos para Windows, macOS ou Linux em [README.md](README.md).
+Siga os comandos para Windows, macOS ou Linux no [guia de preparação](index.md).
 Eles criam um ambiente virtual e instalam Requests e Pydantic. Execute as
 quatro questões de `preparacao.ipynb` antes de iniciar o desafio integrado.
 Confira os pacotes com o Python do ambiente.
@@ -114,7 +114,7 @@ Entregue um programa Python executável pela linha de comando que obtenha as sol
 - O relatório precisa apresentar os totais recebidos, aceitos e rejeitados, as horas totais dos registros aceitos, a contagem por área e a lista de rejeitados com seus motivos.
 - Separe coleta, validação e geração do relatório em responsabilidades compreensíveis e mantenha as dependências registradas no projeto.
 - Falhas de rede e resposta geral em formato inesperado devem resultar em erro claro para quem executa o programa.
-- Comece pelos arquivos com `TODO` em `solucao/` e organize as responsabilidades de modo compreensível. Use a fonte fictícia fornecida para esta atividade. A API pública fica em https://pi-junior-solicitacoes.guilherme-51e.workers.dev/api/solicitacoes. Para usar uma cópia local da API, consulte o README da parte site. Trabalhe com os dados fictícios do exercício.
+- Comece pelos arquivos com `TODO` em `solucao/` e organize as responsabilidades de modo compreensível. Use a fonte fictícia fornecida para esta atividade. A API pública fica em https://pi-junior-solicitacoes.guilherme-51e.workers.dev/api/solicitacoes. Para usar uma cópia local da API, consulte o `servidor/README.md`. Trabalhe com os dados fictícios do exercício.
 - **Tempo sugerido:** 3 horas, estimativa provisória a revisar após a resolução cronometrada do autor.
 
 ### Pistas
@@ -175,9 +175,9 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 1. O resultado do desafio, conforme os critérios de pronto.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** no repositório de treinamento combinado com a liderança, por meio de um **Pull Request** com título no padrão `tipo: descrição`.
+**Onde entregar:** no seu **fork** deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/implementacao/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(python): entrega <seu-nome>`.
 
-**Nome do arquivo:** `notas/modulo-python-<seu-nome>.md`.
+**Nome do arquivo da nota:** `docs/nota-python.md` (dentro da pasta da sua entrega).
 
 ### Modelo da nota
 
@@ -229,13 +229,5 @@ O que ainda não está claro para mim.
 O feedback do revisor deve apontar o trecho, explicar o motivo da observação e propor um caminho por meio de perguntas ou sugestões. Dúvidas registradas na nota mostram reflexão e não devem reduzir a avaliação. Notas aprovadas só devem ser reutilizadas como material de consulta com autorização de quem as escreveu.
 
 ---
-
-## Pendências antes de publicação
-
-- **Autor:** equipe de conteúdo Pi Júnior deve indicar uma pessoa responsável.
-- **Revisor:** indicar revisor humano e concluir revisão do conteúdo e dos links.
-- **Tempo:** a estimativa de 3 horas é provisória; o autor deve resolver o desafio, cronometrar o trabalho e recalibrar a estimativa para o trainee.
-- **Teste externo:** pedir a pelo menos uma pessoa trainee ou colega de fora do assunto que tente seguir o módulo; registrar dúvidas e ajustar o material.
-- **Integração:** confirmar com a equipe o repositório de entrega e a convenção de branches/commits antes de distribuir o desafio.
 
 Links verificados em: 09/11/2026.

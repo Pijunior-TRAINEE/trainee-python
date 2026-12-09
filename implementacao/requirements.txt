@@ -1,6 +1,0 @@
-# Dependências Python do projeto Pi Júnior.
-# Usadas na etapa de implementação.
-# Instale com: python -m pip install -r requirements.txt
-
-pydantic>=2,<3
-requests>=2.31,<3
