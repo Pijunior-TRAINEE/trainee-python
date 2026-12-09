@@ -1,0 +1,7 @@
+site/
+__pycache__/
+.venv/
+
+# Cloudflare Worker (servidor/)
+servidor/node_modules/
+servidor/dist/
