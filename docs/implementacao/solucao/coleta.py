@@ -1,4 +1,4 @@
-"""Busque os dados brutos da API local."""
+"""Busque os dados brutos da API da atividade."""
 
 
 def coletar(url: str) -> object:

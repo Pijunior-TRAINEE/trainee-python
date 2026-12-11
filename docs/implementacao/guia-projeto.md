@@ -1,6 +1,6 @@
 ---
 titulo: "Python para coletar, validar e relatar solicitações"
-trilha: "dashboards"
+trilha: "python"
 nivel: "iniciante"
 tempo_estimado: "3 horas (estimativa inicial; validar após resolução cronometrada pelo autor)"
 pre_requisitos: "Lógica básica e familiaridade com terminal; nenhum módulo anterior obrigatório"
@@ -41,8 +41,8 @@ Em projetos de **dashboards**, **web scraping** e **agentes de IA**, dados chega
 | Termo | O que significa (em uma linha) |
 |-------|--------------------------------|
 | Módulo | Arquivo Python que reúne código com uma responsabilidade relacionada. |
-| Ambiente virtual (`venv`) | Espaço isolado para as bibliotecas de um projeto. |
-| Dependência | Biblioteca externa de que o programa precisa, registrada em `requirements.txt`. |
+| Ambiente virtual | Espaço isolado para as bibliotecas de um projeto (criado pelo `uv` em `.venv`). |
+| Dependência | Biblioteca externa de que o programa precisa, registrada em `pyproject.toml` (e travada em `uv.lock`). |
 | API | Interface que permite a um programa solicitar dados a outro. |
 | JSON | Formato textual comum para representar dados estruturados. |
 | Validação | Conferência de tipos, campos e regras antes de usar os dados. |
@@ -56,30 +56,30 @@ Em projetos de **dashboards**, **web scraping** e **agentes de IA**, dados chega
 
 - **Tipos e estruturas:** texto, números, listas e dicionários representam os campos e conjuntos recebidos.
 - **Funções e módulos:** funções nomeadas permitem separar responsabilidades; arquivos distintos ajudam a manter essa separação.
-- **Dependências:** `venv` isola as bibliotecas do projeto e `requirements.txt` registra o que precisa ser instalado.
+- **Dependências:** o `uv` isola as bibliotecas do projeto num ambiente virtual e registra o que precisa ser instalado em `pyproject.toml`.
 - **Requisições HTTP:** `requests` conversa com a API; respostas podem falhar por conexão, status HTTP ou formato inesperado.
 - **Modelos e regras:** Pydantic descreve a forma esperada de um registro e fornece erros de validação úteis.
 - **Saída legível:** um relatório Markdown pode resumir contagens e apontar os registros que precisam de atenção.
 
 ### Preparação do ambiente
 
-Siga os comandos para Windows, macOS ou Linux no [guia de preparação](index.md).
-Eles criam um ambiente virtual e instalam Requests e Pydantic. Execute as
-quatro questões de `preparacao.ipynb` antes de iniciar o desafio integrado.
-Confira os pacotes com o Python do ambiente.
+Siga o [guia de preparação](index.md): ele cria a pasta do seu módulo com `uv` e instala Requests e Pydantic.
+Execute as quatro questões de `preparacao.ipynb` antes de iniciar o desafio integrado. Confira os pacotes:
 
-```text
-python -m pip show requests pydantic
+```bash
+uv run python -c "import requests, pydantic; print(requests.__version__, pydantic.VERSION)"
 ```
 
-No Windows, use `.\.venv\Scripts\python.exe` no lugar de `python`.
-No macOS/Linux, use `./.venv/bin/python`.
+### Material de apoio na Pi lib
+
+!!! info "Leia antes de começar"
+    [Python: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/fundamentos/python/) (seções 4.5 a 4.7: listas, dicionários, funções e arquivos JSON) e [Ambientes virtuais Python e uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
 
 ### Referências curadas
 
 | Recurso | Tipo | Idioma | Tempo | O que aproveitar |
 |---------|------|--------|-------|------------------|
-| [venv — ambientes virtuais](https://docs.python.org/3/library/venv.html) | Documentação oficial | en | 10 min | “Creating virtual environments” e ativação no seu sistema operacional. |
+| [uv: Working on projects](https://docs.astral.sh/uv/guides/projects/) | Documentação oficial | en | 10 min | “Creating projects”, “Managing dependencies” e “Running commands”. |
 | [Tutorial Python: módulos](https://docs.python.org/3/tutorial/modules.html) | Tutorial oficial | en | 10 min | Introdução e seção 6.1 para entender arquivos importáveis. |
 | [Requests: Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/) | Documentação oficial | en | 20 min | “Make a Request”, “JSON Response Content”, “Response Status Codes”, “Timeouts” e “Errors and Exceptions”. |
 | [Pydantic: Models](https://pydantic.dev/docs/validation/latest/concepts/models/) | Documentação oficial | en | 20 min | Modelos e conversão de dados; siga a ligação “Strict Mode” para evitar coerções enganosas. |
@@ -114,28 +114,31 @@ Entregue um programa Python executável pela linha de comando que obtenha as sol
 - O relatório precisa apresentar os totais recebidos, aceitos e rejeitados, as horas totais dos registros aceitos, a contagem por área e a lista de rejeitados com seus motivos.
 - Separe coleta, validação e geração do relatório em responsabilidades compreensíveis e mantenha as dependências registradas no projeto.
 - Falhas de rede e resposta geral em formato inesperado devem resultar em erro claro para quem executa o programa.
-- Comece pelos arquivos com `TODO` em `solucao/` e organize as responsabilidades de modo compreensível. Use a fonte fictícia fornecida para esta atividade. A API pública fica em https://pi-junior-solicitacoes.guilherme-51e.workers.dev/api/solicitacoes. Para usar uma cópia local da API, consulte o `servidor/README.md`. Trabalhe com os dados fictícios do exercício.
+- Comece pelos arquivos com `TODO` em `solucao/` e organize as responsabilidades de modo compreensível. Use a fonte fictícia fornecida para esta atividade. A API pública fica em https://pi-junior-solicitacoes.guilherme-51e.workers.dev/api/solicitacoes. Para usar uma cópia local da API, consulte o `servidor/README.md` (na raiz do repositório). Trabalhe com os dados fictícios do exercício.
 - **Tempo sugerido:** 3 horas, estimativa provisória a revisar após a resolução cronometrada do autor.
 
 ### Pistas
 
 Abra uma pista por vez, só quando estiver realmente travado.
 
-**Pista 1: por onde começar**  
-Pense em quais informações cada etapa precisa receber e qual resultado precisa devolver para a próxima etapa.
+??? tip "Pista 1: por onde começar"
+    Pense em quais informações cada etapa precisa receber e qual resultado precisa devolver para a próxima etapa.
 
-**Pista 2: uma ferramenta ou conceito útil**  
-Pesquise como modelos Pydantic representam campos obrigatórios, limites e escolhas permitidas, e como Requests sinaliza problemas de HTTP e conexão.
 
-**Pista 3: um ponto de atenção**  
-Uma resposta pode ser JSON válido e ainda assim não ter a estrutura geral esperada; cada registro também pode falhar em mais de uma regra.
+??? tip "Pista 2: uma ferramenta ou conceito útil"
+    Pesquise como modelos Pydantic representam campos obrigatórios, limites e escolhas permitidas, e como Requests sinaliza problemas de HTTP e conexão.
+
+
+??? tip "Pista 3: um ponto de atenção"
+    Uma resposta pode ser JSON válido e ainda assim não ter a estrutura geral esperada; cada registro também pode falhar em mais de uma regra.
+
 
 ### Critérios de pronto
 
 O desafio está concluído quando:
 
-- [ ] Outra pessoa consegue instalar as dependências em um ambiente virtual novo usando as instruções do projeto.
-- [ ] A execução pela linha de comando obtém os dados locais e gera o relatório com os totais e grupos solicitados.
+- [ ] Outra pessoa consegue instalar as dependências em um ambiente novo com `uv sync`, usando as instruções do projeto.
+- [ ] A execução pela linha de comando obtém os dados da API e gera o relatório com os totais e grupos solicitados.
 - [ ] Entradas inválidas aparecem como rejeitadas com motivo compreensível, e falhas de rede ou estrutura geram erro claro.
 - [ ] As responsabilidades estão organizadas em módulos e o histórico está em uma branch, com commits seguindo a convenção do time.
 - [ ] Uma nota documenta como reproduzir o resultado e as decisões tomadas.
@@ -175,9 +178,23 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 1. O resultado do desafio, conforme os critérios de pronto.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** no seu **fork** deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/implementacao/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(python): entrega <seu-nome>`.
+**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/python/modulo-02/`, por meio de um **Pull Request** para a `main`.
 
-**Nome do arquivo da nota:** `docs/nota-python.md` (dentro da pasta da sua entrega).
+- **Branch:** `feat/python-m02-<seu-nome>`
+- **Título do PR e dos commits:** `feat(python-m02): descrição curta`
+- **Nome da nota:** `docs/nota-m02.md`
+
+### Estrutura de arquivos
+
+```text
+entregas/<seu-nome>/python/modulo-02/
+├── docs/nota-m02.md
+├── src/                       # coleta.py, validacao.py, relatorio.py, executar.py
+├── entregaveis/               # relatório gerado
+├── pyproject.toml             # requests e pydantic (criado com uv)
+├── uv.lock
+└── README.md                  # como reproduzir (uv sync e uv run src/executar.py)
+```
 
 ### Modelo da nota
 
