@@ -1,6 +1,10 @@
 site/
 __pycache__/
 .venv/
+.DS_Store
+
+# Gabarito da equipe: nunca commitar
+interno/respostas-pesquisa.md
 
 # Cloudflare Worker (servidor/)
 servidor/node_modules/

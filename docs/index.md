@@ -15,20 +15,25 @@ valida e relata solicitações de uma API).
 Cada parte rende um **entregável que você mesmo cria** — **não há arquivo pronto para baixar**. Você tem
 autonomia para produzir e organizar o conteúdo, documentando o raciocínio e não apenas o resultado.
 
-A entrega vai para a sua pasta em `entregas/`, no seu fork do repositório:
+A entrega vai para a sua pasta em `entregas/`, no seu fork do repositório. A trilha tem dois módulos:
+`modulo-01` (nivelamento) e `modulo-02` (implementação).
 
 ```text
-entregas/<seu-nome>/
-├── nivelamento/
-│   └── nivelamento.ipynb      # notebook respondido (você completa)
-└── implementacao/
-    ├── src/                   # solução implementada (coleta, validação, relatório)
-    ├── entregaveis/           # relatório gerado e nota de entrega
-    └── README.md              # como reproduzir a execução
+entregas/<seu-nome>/python/modulo-0X/
+├── docs/nota-m0X.md          # nota (opcional no módulo 01)
+├── src/                      # notebook ou código
+├── entregaveis/              # relatório gerado, prints
+├── pyproject.toml            # dependências com uv (módulo 02)
+└── README.md                 # como reproduzir
 ```
 
-- **Nunca edite** os arquivos de `docs/`.
+- **Branch:** `feat/python-m0X-<seu-nome>`; **commits e título do PR:** `feat(python-m0X): descrição curta`.
+- **Nunca edite** os arquivos de `docs/` e nunca crie `.git` dentro da sua entrega.
 - O passo a passo de Fork, commit e Pull Request está no `README.md` do repositório.
+
+## Material de apoio na Pi lib
+
+[Python: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/fundamentos/python/), [Lógica de Programação](https://pijunior-ufmg.github.io/pi-lib/fundamentos/logica-programacao/) e [Ambientes virtuais Python e uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/).
 
 ## Por onde começar
 

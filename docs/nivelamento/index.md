@@ -1,6 +1,6 @@
 # Nivelamento de Python
 
-O notebook `nivelamento.ipynb` (nesta pasta) contém 24 questões sobre variáveis, condições, laços, coleções,
+O notebook [`nivelamento.ipynb`](nivelamento.ipynb) (nesta pasta) contém 24 questões sobre variáveis, condições, laços, coleções,
 funções, JSON e exceções.
 
 ## Abrir no Colab
@@ -18,10 +18,15 @@ aula. Depois de alterar uma resposta, execute novamente a resposta e sua checage
 
 ## Entregar
 
-Ao terminar, salve uma cópia do notebook respondido em `entregas/<seu-nome>/nivelamento/nivelamento.ipynb`
+Ao terminar, salve uma cópia do notebook respondido em `entregas/<seu-nome>/python/modulo-01/src/nivelamento.ipynb` (a nota `docs/nota-m01.md` é opcional aqui)
 (veja [como entregar](../index.md#como-entregar)).
 
 ## Próxima etapa
 
 Continue pela [implementação](../implementacao/index.md), que contém a preparação de Requests e Pydantic, o
 guia do projeto e os arquivos que você deverá completar.
+
+## Material de apoio na Pi lib
+
+!!! info "Se travar nos fundamentos"
+    [Python: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/fundamentos/python/) e [Lógica de Programação](https://pijunior-ufmg.github.io/pi-lib/fundamentos/logica-programacao/).
