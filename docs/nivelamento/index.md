@@ -5,6 +5,10 @@ funções, JSON e exceções.
 
 ## Abrir no Colab
 
+!!! info "Primeira vez com notebooks?"
+    Leia as seções 1 e 2 de [Notebooks Jupyter: do Colab ao VS Code](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/). Em 15 minutos, você entende células, kernel e o
+    que o Colab guarda ou perde.
+
 1. Abra o [notebook no Google Colab](https://colab.research.google.com/drive/1UxS4ndgmoGRQO6TDyYGvcGbpoVf7KW2z).
 2. Entre na sua conta Google e salve uma cópia no Drive para guardar suas respostas.
 3. Execute a célula de resposta e depois a célula **Verificar resposta** logo abaixo.
@@ -18,7 +22,7 @@ aula. Depois de alterar uma resposta, execute novamente a resposta e sua checage
 
 ## Entregar
 
-Ao terminar, salve uma cópia do notebook respondido em `entregas/<seu-nome>/python/modulo-01/src/nivelamento.ipynb` (a nota `docs/nota-m01.md` é opcional aqui)
+Ao terminar, [baixe o notebook](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/#26-baixar-o-notebook) (`.ipynb`) respondido e salve em `entregas/<seu-nome>/python/modulo-01/src/nivelamento.ipynb` (a nota `docs/nota-m01.md` é opcional aqui)
 (veja [como entregar](../index.md#como-entregar)).
 
 ## Próxima etapa

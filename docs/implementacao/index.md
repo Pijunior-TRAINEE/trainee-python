@@ -28,6 +28,9 @@ Isso cria `pyproject.toml`, `uv.lock` e o ambiente `.venv` **dentro da pasta do 
 
 ## Fazer as questões de preparação
 
+No nivelamento, você usou o Colab. Daqui em diante, o trabalho passa para o seu computador. Siga
+[Do Colab para o VS Code](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/#3-do-colab-para-o-vs-code) para abrir o notebook com o Python do projeto.
+
 Baixe o [`preparacao.ipynb`](preparacao.ipynb) e abra no VS Code (extensões Python e Jupyter), escolhendo o Python do `.venv` como kernel. Execute a resposta e depois a verificação em cada questão.
 
 ## Implementar o projeto

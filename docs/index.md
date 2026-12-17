@@ -33,7 +33,7 @@ entregas/<seu-nome>/python/modulo-0X/
 
 ## Material de apoio na Pi lib
 
-[Python: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/fundamentos/python/), [Lógica de Programação](https://pijunior-ufmg.github.io/pi-lib/fundamentos/logica-programacao/) e [Ambientes virtuais Python e uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/).
+[Python: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/fundamentos/python/), [Lógica de Programação](https://pijunior-ufmg.github.io/pi-lib/fundamentos/logica-programacao/), [Notebooks Jupyter, do Colab ao VS Code](https://pijunior-ufmg.github.io/pi-lib/tools/jupyter-notebook/) e [Ambientes virtuais Python e uv](https://pijunior-ufmg.github.io/pi-lib/tools/python-uv/).
 
 ## Por onde começar
 
