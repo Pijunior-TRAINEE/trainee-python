@@ -29,7 +29,7 @@ entregas/<seu-nome>/python/modulo-0X/
 
 - **Branch:** `feat/python-m0X-<seu-nome>`; **commits e título do PR:** `feat(python-m0X): descrição curta`.
 - **Nunca edite** os arquivos de `docs/` e nunca crie `.git` dentro da sua entrega.
-- O passo a passo de Fork, commit e Pull Request está no `README.md` do repositório.
+- O passo a passo de fork e Pull Request, o modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/), na Pi lib.
 
 ## Material de apoio na Pi lib
 

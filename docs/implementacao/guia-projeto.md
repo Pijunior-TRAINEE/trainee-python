@@ -176,7 +176,7 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 ### O que entregar
 
 1. O resultado do desafio, conforme os critérios de pronto.
-2. Uma **nota em Markdown** com o modelo abaixo.
+2. Uma **nota em Markdown** no modelo da Pi lib (veja abaixo).
 
 **Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/python/modulo-02/`, por meio de um **Pull Request** para a `main`.
 
@@ -196,54 +196,9 @@ entregas/<seu-nome>/python/modulo-02/
 └── README.md                  # como reproduzir (uv sync e uv run src/executar.py)
 ```
 
-### Modelo da nota
+### Modelo da nota e retorno
 
-````markdown
-# Python para coletar, validar e relatar solicitações: nota de [Seu Nome]
-
-## Contexto
-O que eu precisava resolver, em 2 ou 3 frases.
-
-## O que eu fiz
-As decisões principais, na ordem em que aconteceram.
-Inclua trechos de código ou comandos importantes em blocos com a linguagem indicada.
-
-## O que deu errado e como resolvi
-Pelo menos um erro, dúvida ou beco sem saída que encontrei, e como saí dele.
-
-## Resposta à pergunta de pesquisa
-Minha resposta, com minhas palavras.
-
-**Fontes:**
-- [Título da fonte](link)
-
-## Como reproduzir
-Passos para outra pessoa conseguir repetir meu resultado.
-
-## Dúvidas que ficaram
-O que ainda não está claro para mim.
-````
-
-### Diretrizes para a nota
-
-- Escreva em primeira pessoa e com linguagem própria. Resuma as fontes e cite os links.
-- Mantenha a nota curta: de 1 a 2 páginas. Clareza vale mais que volume.
-- Mostre o processo, inclusive erros e como investigou.
-- Use blocos de código com a linguagem indicada (`python`, `bash` ou outra apropriada).
-- Nunca inclua chaves de API, senhas ou tokens.
-- Revise como se outra pessoa fosse reproduzir o resultado.
-
-### Como a nota é avaliada
-
-| Critério | Em desenvolvimento | Adequado | Excelente |
-|----------|--------------------|----------|-----------|
-| **Funciona** | O resultado não atende aos critérios de pronto | Atende aos critérios de pronto | Atende e trata casos especiais |
-| **Entendimento** | Descreve o que fez | Explica por que fez | Compara alternativas e justifica a escolha |
-| **Pesquisa** | Sem fontes ou fontes fracas | Fontes relevantes citadas | Fontes variadas, comparadas e testadas |
-| **Documentação** | Difícil de reproduzir | Outra pessoa consegue reproduzir | Clara, organizada e com erros e aprendizados |
-| **Autonomia** | Precisou de ajuda antes de registrar tentativas | Pediu ajuda após tentar e registrar o que tentou | Avançou com pesquisa e compartilhou aprendizados úteis |
-
-O feedback do revisor deve apontar o trecho, explicar o motivo da observação e propor um caminho por meio de perguntas ou sugestões. Dúvidas registradas na nota mostram reflexão e não devem reduzir a avaliação. Notas aprovadas só devem ser reutilizadas como material de consulta com autorização de quem as escreveu.
+Use o [modelo da nota](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/#3-modelo-da-nota), na Pi lib, com o título `# Python para coletar, validar e relatar solicitações: nota de [Seu Nome]`. Ali também estão as dicas de escrita, um exemplo preenchido e [como é o retorno](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/#4-como-e-o-retorno): sem nota numérica, com comentários sobre a completude da entrega.
 
 ---
 
